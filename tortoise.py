@@ -30,6 +30,10 @@ class TortoiseExperiment:
         return train.copy(), test.copy()
 
     def run(self, df):
+        if self.target_column in self.feature_columns:
+            raise ValueError(
+                f"target column {self.target_column!r} must not be in feature_columns"
+            )
         train_df, test_df = self._ordered_split(df)
         y_train = train_df[self.target_column].astype(int).to_numpy()
         y_test = test_df[self.target_column].astype(int).to_numpy()
